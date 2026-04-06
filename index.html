@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>allhands — Planejamento de Marketing GTM 2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0c;
+    --bg-card: #141311;
+    --bg-card-hover: #1c1a17;
+    --border: #2a2724;
+    --border-light: #3a342e;
+    --text-primary: #f0ebe4;
+    --text-secondary: #9c9389;
+    --text-muted: #5c554e;
+    --amber: #c8874a;
+    --amber-bg: rgba(122,79,40,0.15);
+    --rose: #c4686c;
+    --rose-bg: rgba(92,38,40,0.15);
+    --teal: #4a9e94;
+    --teal-bg: rgba(30,61,57,0.15);
+    --gold: #c9a84c;
+    --gold-bg: rgba(74,58,24,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    background: rgba(14,13,12,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    height: 58px;
+    display: flex;
+    align-items: center;
+    padding: 0 56px;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 0.12em;
+    border: 1px solid rgba(200,135,74,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 64px 88px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 85% 15%, rgba(200,135,74,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 5% 85%, rgba(74,158,148,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-line { width: 36px; height: 1px; background: var(--amber); }
+
+  .hero-eyebrow span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 7.5vw, 108px);
+    font-weight: 900;
+    line-height: 0.93;
+    letter-spacing: -0.025em;
+    margin-bottom: 44px;
+    animation: fadeUp 0.6s 0.1s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title em { font-style: italic; color: var(--amber); }
+
+  .hero-subtitle {
+    max-width: 520px;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.85;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.3s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* SECTION */
+  section {
+    padding: 96px 64px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .sec-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding-top: 7px;
+    min-width: 24px;
+  }
+
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .sec-title em { font-style: italic; color: var(--amber); }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* OVERVIEW */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .overview-cell {
+    background: var(--bg-card);
+    padding: 40px 44px;
+  }
+
+  .overview-cell.full { grid-column: 1 / -1; }
+
+  .cell-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+  }
+
+  .cell-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  /* PRODUCT CARDS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .pcard {
+    background: var(--bg-card);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .pcard:hover { background: var(--bg-card-hover); }
+
+  .pcard::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .pcard.hub::after    { background: var(--amber); }
+  .pcard.ladies::after  { background: var(--rose); }
+  .pcard.allscale::after { background: var(--teal); }
+  .pcard.allsales::after { background: var(--gold); }
+
+  .pcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .ptag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 2px;
+  }
+
+  .hub .ptag    { background: var(--amber-bg); color: var(--amber); }
+  .ladies .ptag  { background: var(--rose-bg);  color: var(--rose); }
+  .allscale .ptag { background: var(--teal-bg); color: var(--teal); }
+  .allsales .ptag { background: var(--gold-bg); color: var(--gold); }
+
+  .pprice {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .pname {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .pmeta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+
+  .ppos {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hl-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .pheadline {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+
+  /* ICP TABLE */
+  .icp-wrapper { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+  }
+
+  thead th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+    color: var(--text-muted);
+  }
+
+  thead th.c-hub    { color: var(--amber); }
+  thead th.c-ladies  { color: var(--rose); }
+  thead th.c-allscale { color: var(--teal); }
+  thead th.c-allsales { color: var(--gold); }
+
+  tbody td {
+    padding: 18px 24px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.65;
+  }
+
+  tbody td:first-child {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(255,255,255,0.012); }
+
+  /* DORES */
+  .pain-block { margin-bottom: 56px; }
+  .pain-block:last-child { margin-bottom: 0; }
+
+  .pain-block-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .pain-block-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .pain-block-line { flex: 1; height: 1px; background: var(--border); }
+
+  .pain-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2px;
+    background: var(--border);
+  }
+
+  /* Dropdown pain card */
+  details.pain-card {
+    background: var(--bg-card);
+    transition: background 0.3s;
+  }
+
+  details.pain-card:hover { background: var(--bg-card-hover); }
+
+  details.pain-card > summary {
+    list-style: none;
+    padding: 32px 36px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    user-select: none;
+  }
+
+  details.pain-card > summary::-webkit-details-marker { display: none; }
+
+  .pain-sum-left { flex: 1; }
+
+  .pain-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 5px;
+  }
+
+  .pain-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .chevron {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform 0.3s ease, color 0.2s;
+    margin-top: 4px;
+  }
+
+  details[open] > summary .chevron {
+    transform: rotate(180deg);
+    color: var(--amber);
+  }
+
+  .pain-body {
+    padding: 0 36px 32px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+  }
+
+  .pain-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .abord-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .abord-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  /* OBJEÇÕES */
+  .obj-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2.5fr;
+    padding: 10px 32px;
+    margin-bottom: 2px;
+  }
+
+  .obj-header span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .obj-list { display: grid; gap: 2px; background: var(--border); }
+
+  .obj-row {
+    background: var(--bg-card);
+    display: grid;
+    grid-template-columns: 2fr 1fr 2.5fr;
+    transition: background 0.3s;
+  }
+
+  .obj-row:hover { background: var(--bg-card-hover); }
+
+  .obj-col {
+    padding: 26px 32px;
+    border-right: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .obj-col:last-child { border-right: none; }
+  .obj-quote { font-style: italic; color: var(--text-primary); }
+  .obj-answer { color: var(--text-secondary); }
+
+  .obj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .otag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .otag.hub    { background: var(--amber-bg); color: var(--amber); }
+  .otag.ladies  { background: var(--rose-bg);  color: var(--rose); }
+  .otag.allscale { background: var(--teal-bg); color: var(--teal); }
+  .otag.allsales { background: var(--gold-bg); color: var(--gold); }
+
+  /* OPORTUNIDADES */
+  .opp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  details.opp-card {
+    background: var(--bg-card);
+    transition: background 0.3s;
+  }
+
+  details.opp-card:hover { background: var(--bg-card-hover); }
+
+  details.opp-card > summary {
+    list-style: none;
+    padding: 36px 40px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    user-select: none;
+  }
+
+  details.opp-card > summary::-webkit-details-marker { display: none; }
+
+  .opp-sum-left { flex: 1; }
+
+  .opp-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 40px;
+    font-weight: 500;
+    color: var(--border-light);
+    line-height: 1;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .opp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  details[open].opp-card > summary .chevron {
+    color: var(--teal);
+    transform: rotate(180deg);
+  }
+
+  .opp-body {
+    padding: 0 40px 36px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .opp-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .acao-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .acao-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  /* BÔNUS */
+  .bonus-section {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 96px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bonus-section::before {
+    content: 'IA';
+    position: absolute;
+    right: 32px;
+    top: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 220px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.018);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .bonus-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .bonus-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--gold-bg);
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .bonus-pill span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .bonus-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.6vw, 46px);
+    font-weight: 700;
+    line-height: 1.05;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* bcard: wrapper div holds header + details */
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .bcard-wrapper {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s;
+  }
+
+  .bcard-wrapper:hover { background: #111010; }
+
+  .bcard-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 28px 36px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bdot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .bcard-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  details.bcard {
+    flex: 1;
+  }
+
+  details.bcard > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 36px;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  details.bcard > summary:hover { background: rgba(255,255,255,0.03); }
+  details.bcard > summary::-webkit-details-marker { display: none; }
+
+  .bcard-sum-text {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .bchevron {
+    width: 15px;
+    height: 15px;
+    color: var(--text-muted);
+    transition: transform 0.3s, color 0.2s;
+    flex-shrink: 0;
+  }
+
+  details.bcard[open] > summary .bchevron {
+    transform: rotate(180deg);
+    color: var(--gold);
+  }
+
+  details.bcard[open] > summary .bcard-sum-text {
+    color: var(--gold);
+  }
+
+  .bcard-body {
+    padding: 20px 36px 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btool-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .btool {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .btool::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+    color: var(--text-muted);
+  }
+
+  .footer-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, section, .bonus-section, footer { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 100px; }
+    .products-grid, .overview-grid, .bonus-grid, .opp-grid { grid-template-columns: 1fr; }
+    .obj-row, .obj-header { grid-template-columns: 1fr; }
+    .obj-col { border-right: none; border-bottom: 1px solid var(--border); }
+    .obj-col:last-child { border-bottom: none; }
+    .obj-header { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">allhands</span>
+  <ul class="nav-links">
+    <li><a href="#posicionamento">Posicionamento</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#icp">ICP</a></li>
+    <li><a href="#dores">Dores</a></li>
+    <li><a href="#objecoes">Objeções</a></li>
+    <li><a href="#oportunidades">Oportunidades</a></li>
+    <li><a href="#bonus">Bônus IA</a></li>
+  </ul>
+  <span class="nav-pill">GTM 2.0</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-line"></div>
+    <span>Planejamento de Marketing</span>
+  </div>
+  <h1 class="hero-title">allhands<br><em>GTM 2.0</em></h1>
+  <p class="hero-subtitle">Visão estratégica de posicionamento, ICP, dores, abordagens e oportunidades de mercado para os quatro produtos allhands.</p>
+  <div class="hero-stats">
+    <div><div class="stat-label">Produtos</div><div class="stat-value">04</div></div>
+    <div><div class="stat-label">Faixas de ticket</div><div class="stat-value">R$ 5K a 80K</div></div>
+    <div><div class="stat-label">Perfis de ICP</div><div class="stat-value">04</div></div>
+    <div><div class="stat-label">Dores mapeadas</div><div class="stat-value">06</div></div>
+  </div>
+</div>
+
+<!-- 01 POSICIONAMENTO -->
+<section id="posicionamento">
+  <div class="section-header reveal">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Visão Geral de<br><em>Posicionamento</em></h2>
+  </div>
+  <div class="overview-grid reveal">
+    <div class="overview-cell full">
+      <div class="cell-label">O que é o allhands</div>
+      <p class="cell-text">O allhands é um ecossistema de educação executiva voltado para empresários de PMEs brasileiras. Não é uma escola. Não é um curso. É o lugar onde empresários que já chegaram longe encontram estrutura, pares e ferramentas para ir mais longe, com menos solidão e mais velocidade.</p>
+    </div>
+    <div class="overview-cell full">
+      <div class="cell-label">Diferencial Central</div>
+      <p class="cell-text">O allhands entrega algo que o mercado de educação executiva raramente oferece: aplicação real ao negócio de quem está na sala. Não frameworks genéricos, não cases distantes. O que funciona para empresas no mesmo tamanho, momento e desafio do empresário que está sentado na cadeira.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PRODUTOS -->
+<section id="produtos">
+  <div class="section-header reveal">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Portfólio de<br><em>Produtos</em></h2>
+  </div>
+  <div class="products-grid reveal">
+    <div class="pcard hub">
+      <div class="pcard-top">
+        <span class="ptag">Comunidade</span>
+        <span class="pprice">R$ 80.000 / ano</span>
+      </div>
+      <div class="pname">hub</div>
+      <div class="pmeta">Homens e mulheres</div>
+      <p class="ppos">O espaço onde os melhores empresários admitem, pela primeira vez, que chegar longe sozinho tem um limite. Um ambiente de alto nível onde as conversas são reais, as decisões são compartilhadas com quem entende o que está em jogo, e o crescimento deixa de depender apenas do fundador.</p>
+      <div class="hl-label">Headline Principal</div>
+      <p class="pheadline">"Você tomou a decisão mais difícil da semana sozinho. De novo."</p>
+    </div>
+    <div class="pcard ladies">
+      <div class="pcard-top">
+        <span class="ptag">Comunidade Feminina</span>
+        <span class="pprice">R$ 30.000 / ano</span>
+      </div>
+      <div class="pname">ladies</div>
+      <div class="pmeta">Exclusivo para mulheres</div>
+      <p class="ppos">Para empresárias que já construíram algo real e estão prontas para crescer de verdade. Um ambiente onde negócio é o único assunto, onde posicionamento, visão estratégica e conexões de alto nível deixam de ser exceção e passam a fazer parte da rotina. O ladies é o espaço que reconhece a empresária que ela já é e acelera a que ela está se tornando.</p>
+      <div class="hl-label">Headline Principal</div>
+      <p class="pheadline">"Você já construiu. Agora é hora de crescer como empresária."</p>
+    </div>
+    <div class="pcard allscale">
+      <div class="pcard-top">
+        <span class="ptag">Imersão</span>
+        <span class="pprice">R$ 8.000 · 3 dias · 30 vagas</span>
+      </div>
+      <div class="pname">allscale</div>
+      <div class="pmeta">Presencial</div>
+      <p class="ppos">Para quem fatura bem de forma orgânica mas sente que está deixando dinheiro na mesa por crescimento desorganizado. Você sai com um plano, não com mais conteúdo para traduzir e absorver sozinho.</p>
+      <div class="hl-label">Headline Principal</div>
+      <p class="pheadline">"Você sabe que está deixando dinheiro na mesa, mas não sabe exatamente onde."</p>
+    </div>
+    <div class="pcard allsales">
+      <div class="pcard-top">
+        <span class="ptag">Imersão Comercial</span>
+        <span class="pprice">R$ 5.000 · 2 dias · 50 vagas</span>
+      </div>
+      <div class="pname">all sales</div>
+      <div class="pmeta">Presencial</div>
+      <p class="ppos">Para quem tem o produto validado mas a operação comercial é improvisada. Você sai de uma empresa que depende 100% do fundador, para uma empresa com time comercial independente e estruturado.</p>
+      <div class="hl-label">Headline Principal</div>
+      <p class="pheadline">"Produto bom não fecha negócio. Processo comercial fecha. Em 2 dias, seu time sai sabendo exatamente o que fazer em cada etapa da venda."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ICP -->
+<section id="icp">
+  <div class="section-header reveal">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">ICP por<br><em>Produto</em></h2>
+  </div>
+  <div class="icp-wrapper reveal">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="c-hub">HUB</th>
+          <th class="c-ladies">LADIES</th>
+          <th class="c-allscale">ALLSCALE</th>
+          <th class="c-allsales">ALL SALES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Perfil</td>
+          <td>Sócio, fundador, sucessor</td>
+          <td>Autônoma e empreendedora inicial</td>
+          <td>Fundador, sócio, diretor</td>
+          <td>Fundador, sócio, gestor comercial</td>
+        </tr>
+        <tr>
+          <td>Faturamento</td>
+          <td>R$ 5M a 15M</td>
+          <td>R$ 300K a 1M</td>
+          <td>R$ 300K a 5M</td>
+          <td>R$ 500K a 5M</td>
+        </tr>
+        <tr>
+          <td>Tamanho de time</td>
+          <td>10 a 50 pessoas</td>
+          <td>1 a 10 pessoas</td>
+          <td>5 a 30 pessoas</td>
+          <td>Mín. 10, com estrutura de vendas</td>
+        </tr>
+        <tr>
+          <td>Momento</td>
+          <td>Crescimento limitado ou sem clareza dos próximos passos</td>
+          <td>Em crescimento, buscando visão de empresária e posicionamento</td>
+          <td>Crescimento desorganizado, estagnação</td>
+          <td>Limite das vendas orgânicas, precisa escalar</td>
+        </tr>
+        <tr>
+          <td>Perfil psicográfico</td>
+          <td>Ambicioso, solitário, acesso limitado a pares</td>
+          <td>Quer ser reconhecida como empresária, busca posicionamento</td>
+          <td>Refém do próprio negócio, inseguro em decisões</td>
+          <td>Estagnado em vendas, não domina indicadores</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 04 DORES -->
+<section id="dores">
+  <div class="section-header reveal">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Dores Centrais<br><em>e Abordagem</em></h2>
+  </div>
+
+  <div class="pain-block reveal">
+    <div class="pain-block-header">
+      <span class="pain-block-name" style="color:var(--amber)">hub</span>
+      <div class="pain-block-line"></div>
+    </div>
+    <div class="pain-cards">
+      <details class="pain-card">
+        <summary>
+          <div class="pain-sum-left">
+            <div class="pain-num">DOR 01</div>
+            <div class="pain-title">A solidão da tomada de decisão</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pain-body">
+          <p class="pain-text">Fundadores não podem discutir dilemas estratégicos com funcionários, clientes ou fornecedores. A maioria toma as decisões mais críticas completamente sozinha. Esse isolamento é o maior gatilho de compra do allhands e o tema mais ignorado pelo mercado de educação executiva.</p>
+          <div class="abord-label">Abordagem</div>
+          <p class="abord-text">Provocar o empresário sobre essa solidão sem ferir o ego. Mostrar que crescer mais rápido é consequência de trocar experiências com quem entende o que está em jogo.</p>
+        </div>
+      </details>
+      <details class="pain-card">
+        <summary>
+          <div class="pain-sum-left">
+            <div class="pain-num">DOR 02</div>
+            <div class="pain-title">Crescimento sem direção clara</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pain-body">
+          <p class="pain-text">O empresário fatura, avança, mas não sabe ao certo para onde está indo. As decisões são tomadas no instinto, sem validação de quem já passou pelo mesmo caminho. A falta de clareza estratégica cria um crescimento frágil, dependente de acertos pontuais.</p>
+          <div class="abord-label">Abordagem</div>
+          <p class="abord-text">Provocar o empresário sobre a estagnação do negócio sem atingir metas e projeções. Mostrar que o próximo nível exige mais do que esforço, exige as conversas certas, com as pessoas certas.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="pain-block reveal">
+    <div class="pain-block-header">
+      <span class="pain-block-name" style="color:var(--rose)">ladies</span>
+      <div class="pain-block-line"></div>
+    </div>
+    <div class="pain-cards">
+      <details class="pain-card">
+        <summary>
+          <div class="pain-sum-left">
+            <div class="pain-num">DOR 03</div>
+            <div class="pain-title">Falta de reconhecimento como empresária</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pain-body">
+          <p class="pain-text">Mulheres com negócio real sendo tratadas como autônomas, por si mesmas e pelo mercado. Essa distinção vai além do título: impacta posicionamento, precificação, decisões e autoridade.</p>
+          <div class="abord-label">Abordagem</div>
+          <p class="abord-text">Criar pertencimento genuíno ao universo empresarial de alto nível. O ladies é o espaço onde a empresária passa a ser tratada e a se posicionar à altura do que já construiu.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="pain-block reveal">
+    <div class="pain-block-header">
+      <span class="pain-block-name" style="color:var(--teal)">allscale</span>
+      <div class="pain-block-line"></div>
+    </div>
+    <div class="pain-cards">
+      <details class="pain-card">
+        <summary>
+          <div class="pain-sum-left">
+            <div class="pain-num">DOR 04</div>
+            <div class="pain-title">O círculo vicioso do operacional</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pain-body">
+          <p class="pain-text">Empresários sabem que precisam trabalhar na empresa, não dentro dela, porém, não conseguem se desconectar. Esse paradoxo é fonte constante de culpa e exaustão.</p>
+          <div class="abord-label">Abordagem</div>
+          <p class="abord-text">Nomear o paradoxo sem julgamento. Mostrar que a saída não é força de vontade, é estrutura.</p>
+        </div>
+      </details>
+      <details class="pain-card">
+        <summary>
+          <div class="pain-sum-left">
+            <div class="pain-num">DOR 05</div>
+            <div class="pain-title">Investimento em formação sem retorno prático</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pain-body">
+          <p class="pain-text">O empresário já passou por cursos online, treinamentos genéricos e eventos que prometem transformação. O resultado, na maioria das vezes, é conteúdo acumulado sem aplicação real ao negócio. Quer resultado, não conteúdo.</p>
+          <div class="abord-label">Abordagem</div>
+          <p class="abord-text">Posicionar o allhands como presencial, íntimo e aplicado ao negócio específico. Mentores que já passaram pelo mesmo caminho. Nada de caso genérico, nada de teoria desconectada da realidade.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="pain-block reveal">
+    <div class="pain-block-header">
+      <span class="pain-block-name" style="color:var(--gold)">all sales &amp; growth</span>
+      <div class="pain-block-line"></div>
+    </div>
+    <div class="pain-cards">
+      <details class="pain-card">
+        <summary>
+          <div class="pain-sum-left">
+            <div class="pain-num">DOR 06</div>
+            <div class="pain-title">Operação comercial sem processo</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="pain-body">
+          <p class="pain-text">Produto validado com processo de vendas improvisado é o perfil mais comum de empresa travada em crescimento. A operação depende de quem manda no negócio para fechar, e não de um processo replicável pelo time.</p>
+          <div class="abord-label">Abordagem</div>
+          <p class="abord-text">Mostrar que a dependência não é falta de time, é falta de processo. O all sales entrega o processo em 2 dias, aplicado ao cenário comercial real da empresa.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 05 OBJEÇÕES -->
+<section id="objecoes">
+  <div class="section-header reveal">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Objeções<br><em>e Respostas</em></h2>
+  </div>
+  <div class="reveal">
+    <div class="obj-header">
+      <span>Objeção</span>
+      <span>Produtos</span>
+      <span>Resposta recomendada</span>
+    </div>
+    <div class="obj-list">
+      <div class="obj-row">
+        <div class="obj-col"><span class="obj-quote">"Não é o momento ideal" / "Preço alto para agora"</span></div>
+        <div class="obj-col"><div class="obj-tags"><span class="otag hub">HUB</span><span class="otag ladies">LADIES</span><span class="otag allscale">ALLSCALE</span><span class="otag allsales">ALL SALES</span></div></div>
+        <div class="obj-col obj-answer">Provocar sobre o custo real da inação. Quem adia o investimento raramente está economizando, está postergando o crescimento. Vender ROI de curto prazo: modelagem de negócio que vende mais em 90 dias.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-col"><span class="obj-quote">"Preciso validar com sócio ou cônjuge"</span></div>
+        <div class="obj-col"><div class="obj-tags"><span class="otag hub">HUB</span></div></div>
+        <div class="obj-col obj-answer">Criar senso de escassez com responsabilidade. Despertar urgência sem pressão.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-col"><span class="obj-quote">"Minha agenda não permite"</span></div>
+        <div class="obj-col"><div class="obj-tags"><span class="otag allscale">ALLSCALE</span><span class="otag allsales">ALL SALES</span></div></div>
+        <div class="obj-col obj-answer">Usar a própria objeção como prova da dor: se você não pode se ausentar por 3 dias, você não tem empresa, tem um emprego de luxo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 OPORTUNIDADES -->
+<section id="oportunidades">
+  <div class="section-header reveal">
+    <span class="sec-num">06</span>
+    <h2 class="sec-title">Oportunidades<br><em>de Atuação</em></h2>
+  </div>
+  <div class="opp-grid reveal">
+
+    <details class="opp-card">
+      <summary>
+        <div class="opp-sum-left">
+          <span class="opp-num">6.1</span>
+          <span class="opp-title">Território de conteúdo</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="opp-body">
+        <p class="opp-text">O allhands pode ocupar um espaço raro no mercado: a voz que fala com quem realmente toca uma empresa de verdade no Brasil. G4 é aspiração técnica e distante. FGV e Dom Cabral falam para executivos de grandes corporações. Ninguém fala com o fundador de PME de forma humana, direta e sem jargão acadêmico. Esse é o território do allhands.</p>
+        <div class="acao-label">Ação Sugerida</div>
+        <p class="acao-text">Produzir conteúdo que nomeia as dores reais, solidão, paradoxo operacional, erros recorrentes, sem receitas fáceis e sem promessas vazias.</p>
+      </div>
+    </details>
+
+    <details class="opp-card">
+      <summary>
+        <div class="opp-sum-left">
+          <span class="opp-num">6.2</span>
+          <span class="opp-title">FOMO presencial</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="opp-body">
+        <p class="opp-text">Após anos de eventos online, o empresário valoriza encontros presenciais de qualidade. As experiências de alto impacto do allhands têm alto potencial de viralização orgânica e genuína.</p>
+        <div class="acao-label">Ação Sugerida</div>
+        <p class="acao-text">Documentar e distribuir essas experiências de forma estratégica nas redes. O FOMO é real e pode ser um motor de aquisição consistente.</p>
+      </div>
+    </details>
+
+    <details class="opp-card">
+      <summary>
+        <div class="opp-sum-left">
+          <span class="opp-num">6.3</span>
+          <span class="opp-title">Cansaço com o mercado de cursos</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="opp-body">
+        <p class="opp-text">Pesquisas de 2025 apontam queda de 18% na taxa de conclusão de cursos online no Brasil. O empresário está saturado de promessas de transformação em semanas. Quem fala com seriedade sobre crescimento lento e consistente tem raridade no mercado.</p>
+        <div class="acao-label">Ação Sugerida</div>
+        <p class="acao-text">Posicionar comunicação e tom de voz como oposto do mercado de infoproduto. Sem contagem regressiva, sem promessa milagrosa, sem linguagem de curso.</p>
+      </div>
+    </details>
+
+    <details class="opp-card">
+      <summary>
+        <div class="opp-sum-left">
+          <span class="opp-num">6.4</span>
+          <span class="opp-title">Ecossistema cruzado do ladies</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="opp-body">
+        <p class="opp-text">O ladies tem um diferencial pouco explorado na comunicação: mulheres em uma comunidade própria com acesso real a um ecossistema de grandes empresários e empresárias. A maioria das comunidades femininas isola as mulheres em um grupo fechado. Aqui, o acesso é amplo e de igual para igual.</p>
+        <div class="acao-label">Ação Sugerida</div>
+        <p class="acao-text">Comunicar esse acesso de forma clara e direta. É o argumento mais forte de diferenciação do ladies frente a outras comunidades femininas.</p>
+      </div>
+    </details>
+
+    <details class="opp-card">
+      <summary>
+        <div class="opp-sum-left">
+          <span class="opp-num">6.5</span>
+          <span class="opp-title">O valor de não decidir sozinho</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="opp-body">
+        <p class="opp-text">O allhands oferece algo que o mercado de educação executiva raramente entrega: pessoas que já estiveram onde você está, discutindo o que você está vivendo agora. Não é sobre conteúdo, é sobre ter com quem pensar. Esse modelo tem crescido globalmente em comunidades como YPO e EO.</p>
+        <div class="acao-label">Ação Sugerida</div>
+        <p class="acao-text">Nomear e comunicar esse diferencial de forma mais clara e recorrente. Esse posicionamento eleva percepção de valor e justifica o ticket dos produtos.</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- BÔNUS IA -->
+<div class="bonus-section" id="bonus">
+  <div class="bonus-top reveal">
+    <span class="sec-num" style="padding-top:14px"></span>
+    <div>
+      <div class="bonus-pill"><span>Bônus</span></div>
+      <h2 class="bonus-title">Inteligência Artificial<br>por Produto</h2>
+    </div>
+  </div>
+
+  <div class="bonus-grid reveal">
+
+    <!-- HUB -->
+    <div class="bcard-wrapper">
+      <div class="bcard-header">
+        <div class="bdot" style="background:var(--amber)"></div>
+        <span class="bcard-name">hub</span>
+      </div>
+      <details class="bcard" open>
+        <summary>
+          <span class="bcard-sum-text">Ver ferramentas</span>
+          <svg class="bchevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="bcard-body">
+          <ul class="btool-list">
+            <li class="btool">IA aplicada ao CRM</li>
+            <li class="btool">IA na criação de conteúdo de marketing</li>
+            <li class="btool">IA na gestão de indicadores comerciais</li>
+            <li class="btool">IA para geração de leads via raspagem de dados</li>
+            <li class="btool">Framework de modelo de negócio com IA</li>
+            <li class="btool">Código de cultura e planejamento estratégico com IA</li>
+            <li class="btool">Gestão financeira com IA</li>
+            <li class="btool">Produção de conteúdo com IA</li>
+            <li class="btool">Frameworks entregues como material rico</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- LADIES -->
+    <div class="bcard-wrapper">
+      <div class="bcard-header">
+        <div class="bdot" style="background:var(--rose)"></div>
+        <span class="bcard-name">ladies</span>
+      </div>
+      <details class="bcard" open>
+        <summary>
+          <span class="bcard-sum-text">Ver ferramentas</span>
+          <svg class="bchevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="bcard-body">
+          <ul class="btool-list">
+            <li class="btool">IA aplicada ao CRM</li>
+            <li class="btool">IA na criação de conteúdo de marketing</li>
+            <li class="btool">IA na gestão de indicadores comerciais</li>
+            <li class="btool">IA para geração de leads via raspagem de dados</li>
+            <li class="btool">Framework de modelo de negócio com IA</li>
+            <li class="btool">Código de cultura e planejamento estratégico com IA</li>
+            <li class="btool">Gestão financeira com IA</li>
+            <li class="btool">Produção de conteúdo com IA</li>
+            <li class="btool">Frameworks entregues como material rico</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- ALLSCALE -->
+    <div class="bcard-wrapper">
+      <div class="bcard-header">
+        <div class="bdot" style="background:var(--teal)"></div>
+        <span class="bcard-name">allscale</span>
+      </div>
+      <details class="bcard" open>
+        <summary>
+          <span class="bcard-sum-text">Ver ferramentas</span>
+          <svg class="bchevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="bcard-body">
+          <ul class="btool-list">
+            <li class="btool">Modelo de negócio: framework com IA para revisão de múltiplos pontos estratégicos</li>
+            <li class="btool">Código de cultura e planejamento estratégico com IA</li>
+            <li class="btool">Gestão financeira com IA</li>
+            <li class="btool">Marketing: produção de conteúdo com IA</li>
+            <li class="btool">Vendas: raspagem de leads e geração de oportunidades com IA</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- ALL SALES -->
+    <div class="bcard-wrapper">
+      <div class="bcard-header">
+        <div class="bdot" style="background:var(--gold)"></div>
+        <span class="bcard-name">all sales &amp; growth</span>
+      </div>
+      <details class="bcard" open>
+        <summary>
+          <span class="bcard-sum-text">Ver ferramentas</span>
+          <svg class="bchevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="bcard-body">
+          <ul class="btool-list">
+            <li class="btool">IA no CRM: automação e inteligência no acompanhamento do funil de vendas</li>
+            <li class="btool">IA na criação de conteúdo de marketing: produção escalável e estratégica</li>
+            <li class="btool">IA na gestão de indicadores: leitura e interpretação de métricas comerciais</li>
+            <li class="btool">IA para geração de leads: raspagem de dados para prospecção ativa e qualificada</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">allhands</span>
+  <span class="footer-tag">GTM 2.0 · Planejamento de Marketing</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 55);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
